@@ -1,0 +1,10 @@
+services:
+  recommender-api:
+    build: .
+    image: bank-product-recommender:1.0.0
+    container_name: bank-product-recommender
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/models/bank_product_recommender.joblib
+    restart: unless-stopped
